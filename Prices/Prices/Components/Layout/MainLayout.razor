@@ -18,7 +18,7 @@
                     <MudDrawer Class="fixed" @bind-Open="@_drawerOpen" Anchor="Anchor.Top" Elevation="1" Variant="@DrawerVariant.Temporary">
                         <MudNavMenu Dense Color="Color.Dark" Class="px-4 my-2">
                             <CascadingValue Value="@_filterText" Name="Filter">
-                                <NavBar OnClickSearchButton="SetFilterText" IsDarkMode="_isDarkMode" OnClickChangeModeButton="ChangeModeAsync" />
+                                <NavBar OnClickSearchButton="SetFilterText" SectionTitle="@_sectionTitle" IsDarkMode="_isDarkMode" OnClickChangeModeButton="ChangeModeAsync" />
                             </CascadingValue>
                         </MudNavMenu>
                     </MudDrawer>
@@ -27,7 +27,7 @@
                     <MudAppBar Color="Color.Transparent" Dense Fixed="true" Class="backdrop-blur">
                         <MudGrid Class="align-center flex-nowrap" Spacing="0">
                             <CascadingValue Value="@_filterText" Name="Filter">
-                                <NavBar OnClickSearchButton="SetFilterText" IsDarkMode="_isDarkMode" OnClickChangeModeButton="ChangeModeAsync" />
+                                <NavBar OnClickSearchButton="SetFilterText" SectionTitle="@_sectionTitle" IsDarkMode="_isDarkMode" OnClickChangeModeButton="ChangeModeAsync" />
                             </CascadingValue>
                         </MudGrid>
                     </MudAppBar>
@@ -39,10 +39,6 @@
                         @*hidden spacer*@
                     </MudAppBar>
                 </MudHidden>
-                <MudStack Row Class="px-4" Justify="Justify.SpaceBetween">
-                    <MudText Typo="Typo.h5">@_sectionTitle</MudText>
-                    <MudText Typo="Typo.h5"><SessionCounter /></MudText>
-                </MudStack>
                 <article class="content px-4">
                     <CascadingValue Value="@_filterText" Name="Filter">
                     <CascadingValue Value="@(EventCallback.Factory.Create<string> (this, SetFilterText))" Name="SetFilter">

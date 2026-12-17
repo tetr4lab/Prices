@@ -1,8 +1,13 @@
-﻿@inherits PricesComponentBase
+﻿@using System.Security.Claims
+@inherits PricesComponentBase
 
 <MudItem>
     @if (!IsHomePage) {
-        <MudText Class="pr-8" Typo="Typo.h4">Prices</MudText>
+        <MudStack Row Spacing="1" AlignItems="AlignItems.Center">
+            <MudTooltip Disabled="!RevisionInfo.Valid" Text="@($"rev. {RevisionInfo.Id}")" Duration="1000">
+                <MudText Class="pr-8 text-nowrap" Typo="Typo.h4">@SectionTitle</MudText>
+            </MudTooltip>
+        </MudStack>
     } else {
         <MudText Class="pb-2" Typo="Typo.h4">Contents</MudText>
     }
@@ -36,13 +41,6 @@
 </MudItem>
 @if (!IsHomePage) {
     <MudSpacer />
-    @if (RevisionInfo.Valid) {
-        <MudItem Class="mr-4 align-self-end">
-            <MudText Style="font-size:var(--mud-typography-caption-size); color:var(--mud-palette-action-disabled);">
-                @($"revision: {RevisionInfo.Branch} - {RevisionInfo.Id}")
-            </MudText>
-        </MudItem>
-    }
     <MudItem>
         <MudStack Row Class="align-center">
             <MudTooltip Duration="1000">
@@ -87,9 +85,11 @@
             @if (!OnClickChangeModeButton.Equals (EventCallback.Empty)) {
                 <MudIconButton Size="Size.Small" Icon="@(IsDarkMode ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)" OnClick="(async () => await OnClickChangeModeButton.InvokeAsync ())" />
             }
+            <Avartar Identity="Identity" ShowCount ShowOthers />
         </MudStack>
     </MudItem>
 }
+<SessionCounter SessionIdentifier="@Identity?.Identifier" Invisible />
 
 @code {
     /// <summary>サーチボタンが押されたときの処理</summary>
@@ -98,6 +98,8 @@
     [Parameter] public bool IsDarkMode { get; set; }
     /// <summary>モード切替ボタンが押されたときの処理</summary>
     [Parameter] public EventCallback OnClickChangeModeButton { get; set; } = EventCallback.Empty;
+    /// <summary>タイトル</summary>
+    [Parameter] public string? SectionTitle { get; set; }
     /// <summary>検索文字列</summary>
     [CascadingParameter (Name = "Filter")] protected string FilterText { get; set; } = string.Empty;
 
