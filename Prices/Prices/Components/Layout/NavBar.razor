@@ -5,8 +5,9 @@
     @if (!IsHomePage) {
         <MudStack Row Spacing="1" AlignItems="AlignItems.Center">
             <MudTooltip Disabled="!RevisionInfo.Valid" Text="@($"rev. {RevisionInfo.Id}")" Duration="1000">
-                <MudText Class="pr-8 text-nowrap" Typo="Typo.h4">@SectionTitle</MudText>
+                <MudImage Class="align-bottom" Src="@($"applogo{(IsDarkMode ? "_dark" : "")}.png")" Alt="App Logo" Width="40" Height="40" ObjectFit="ObjectFit.Contain" />
             </MudTooltip>
+            <MudText Class="pr-8 text-nowrap" Typo="Typo.h4">@SectionTitle</MudText>
         </MudStack>
     } else {
         <MudText Class="pb-2" Typo="Typo.h4">Contents</MudText>
