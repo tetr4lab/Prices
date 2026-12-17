@@ -86,7 +86,7 @@
             @if (!OnClickChangeModeButton.Equals (EventCallback.Empty)) {
                 <MudIconButton Size="Size.Small" Icon="@(IsDarkMode ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)" OnClick="(async () => await OnClickChangeModeButton.InvokeAsync ())" />
             }
-            <Avartar Identity="Identity" ShowCount ShowOthers />
+            <Avartar Identity="Identity" ShowCount ShowOthers RootStyle="height:40px;" />
         </MudStack>
     </MudItem>
 }

@@ -25,7 +25,7 @@
     <PackageReference Include="PetaPoco.Compiled" Version="6.0.683" />
     <PackageReference Include="Tetr4lab" Version="10.0.10" />
     <PackageReference Include="Tetr4labAuth" Version="10.0.14" />
-    <PackageReference Include="Tetr4labAuthRazor" Version="10.0.2" />
+    <PackageReference Include="Tetr4labAuthRazor" Version="10.0.3" />
     <PackageReference Include="Tetr4labDatabase" Version="10.0.15" />
     <PackageReference Include="Tetr4labRazor" Version="10.0.21" />
     <PackageReference Include="Tetr4labServer" Version="10.0.1" />
